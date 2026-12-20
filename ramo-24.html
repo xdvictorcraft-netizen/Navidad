@@ -1,0 +1,672 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ramo de luz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Ramo de flores hecho de partículas luminosas: un girasol dorado en el centro rodeado de rosas brillantes, con tallos verdes, hojas, un listón y pétalos que caen. Se puede arrastrar para girarlo; las rosas son azules y cada pétalo se distingue. Parece una escena neón en 3D sobre fondo negro, como una rosa de partículas de three.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500&display=swap">
+<style>
+  /* Layout: escena WebGL a pantalla completa; título arriba a la izquierda. */
+  :root {
+    --bg: #03040b;
+    --ink: #e9eeff;
+    --muted: #8f9ac8;
+    --line: rgba(150, 175, 255, 0.28);
+    --focus: #a9c8ff;
+    --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  html, body { height: 100%; }
+  body {
+    box-sizing: border-box;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--text);
+    padding-block: 20px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    touch-action: none;
+  }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  header { position: relative; z-index: 1; pointer-events: none; min-width: 0; }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+  #fallback { position: fixed; inset: 0; display: grid; place-items: center; z-index: 2; padding: 24px; text-align: center; color: var(--muted); }
+
+  /* Pantalla inicial del ramo */
+
+#inicio-ramo {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: #03040b;
+    text-align: center;
+    transition: opacity 1s ease;
+}
+
+.mensaje-inicio {
+    max-width: 420px;
+}
+
+.mensaje-inicio h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-style: italic;
+    font-weight: 500;
+    color: #f5d58a;
+    margin-bottom: 18px;
+}
+
+.mensaje-inicio p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+#escuchar-audio {
+    border: 1px solid rgba(245, 213, 138, 0.6);
+    background: rgba(245, 213, 138, 0.12);
+    color: #f5d58a;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#escuchar-audio:hover {
+    background: rgba(245, 213, 138, 0.25);
+    transform: scale(1.05);
+}
+
+#escuchar-audio:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+</style>
+
+<canvas id="c" role="img" aria-label="Ramo de partículas luminosas con un girasol en el centro y rosas alrededor"></canvas>
+
+<div id="inicio-ramo">
+    <div class="mensaje-inicio">
+        <h2>Una sorpresa para ti, mi amor ❤️</h2>
+        <p>Antes de mostrarte algo especial, quiero decirte unas palabras.</p>
+        <button id="escuchar-audio">Escuchar mi audio ❤️</button>
+    </div>
+</div>
+
+<audio id="audio-voz" preload="auto" src="musica/audio-24.mp4"></audio>
+
+<audio id="musica-ramo" loop preload="auto">
+    <source src="musica/musica-24.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+  <h1>Ramo de luz</h1>
+  <p>Arrastra para girarlo</p>
+</header>
+<div id="fallback" hidden>Tu navegador no puede mostrar gráficos 3D (WebGL), por eso no se ve el ramo.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var canvas = document.getElementById('c');
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  } catch (e) {
+    document.getElementById('fallback').hidden = false;
+    return;
+  }
+  renderer.setClearColor(0x03040b, 1);
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motion = reduce ? 0.25 : 1;
+
+  var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
+
+var world = new THREE.Group();
+var bouquet = new THREE.Group();
+
+var stemsGroup = new THREE.Group();
+var flowersGroup = new THREE.Group();
+
+bouquet.add(stemsGroup);
+bouquet.add(flowersGroup);
+
+world.add(bouquet);
+scene.add(world);
+
+  /* ---------- crecimiento ---------- */
+  var crecimientoActivo = false;
+  var inicioCrecimiento = 0;
+  var heads = [];
+  var curDelay = 0;
+  var STEM_DUR = 2.6;    // segundos que tarda un tallo en subir
+  var BLOOM_DUR = 2.0;   // segundos que tarda la flor en abrirse
+  var GROW_END = 7;      // fin de toda la animacion
+  function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+  function iniciarCrecimiento() {
+    inicioCrecimiento = performance.now();
+    crecimientoActivo = true;
+  }
+
+  var shared = {
+    uTime: { value: 0 },
+    uPx: { value: 1 },
+    uScale: { value: 68 },
+    uGrowT: { value: -10 }
+  };
+
+  /* ---------- shaders ---------- */
+  var pointMat = new THREE.ShaderMaterial({
+    uniforms: shared,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: [
+      'attribute float aSize; attribute vec3 aColor; attribute float aPhase;',
+      'uniform float uTime; uniform float uPx; uniform float uScale;',
+      'varying vec3 vC; varying float vTw;',
+      'void main(){',
+      '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  gl_PointSize = aSize * uPx * uScale / (-mv.z);',
+      '  vC = aColor;',
+      '  vTw = 0.72 + 0.28 * sin(uTime * 1.8 + aPhase * 6.2831);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'precision mediump float;',
+      'varying vec3 vC; varying float vTw;',
+      'void main(){',
+      '  float d = length(gl_PointCoord - 0.5) * 2.0;',
+      '  if (d > 1.0) discard;',
+      '  float a = pow(1.0 - d, 1.6);',
+      '  gl_FragColor = vec4(vC * vTw * 1.5, a);',
+      '}'
+    ].join('\n')
+  });
+
+  var petalMat = new THREE.ShaderMaterial({
+    uniforms: shared,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: [
+      'attribute float aSize; attribute vec3 aColor; attribute float aRot; attribute float aSpin;',
+      'uniform float uTime; uniform float uPx; uniform float uScale;',
+      'varying vec3 vC; varying float vRot;',
+      'void main(){',
+      '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  gl_PointSize = aSize * uPx * uScale / (-mv.z);',
+      '  vC = aColor; vRot = aRot + uTime * aSpin;',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'precision mediump float;',
+      'varying vec3 vC; varying float vRot;',
+      'void main(){',
+      '  vec2 p = gl_PointCoord - 0.5;',
+      '  float c = cos(vRot); float s = sin(vRot);',
+      '  p = vec2(c * p.x - s * p.y, s * p.x + c * p.y);',
+      '  float e = length(vec2(p.x * 1.9, p.y * 1.0 + p.x * p.x * 0.8));',
+      '  if (e > 0.5) discard;',
+      '  float a = smoothstep(0.5, 0.12, e) * 0.9;',
+      '  gl_FragColor = vec4(vC * (0.75 + 0.5 * (1.0 - e * 2.0)), a);',
+      '}'
+    ].join('\n')
+  });
+
+  var stemMat = new THREE.ShaderMaterial({
+    uniforms: shared,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: [
+      'attribute float aSize; attribute vec3 aColor; attribute float aPhase; attribute float aAt;',
+      'uniform float uTime; uniform float uPx; uniform float uScale; uniform float uGrowT;',
+      'varying vec3 vC; varying float vTw;',
+      'void main(){',
+      '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  float show = clamp((uGrowT - aAt) / 0.35, 0.0, 1.0);',
+      '  gl_PointSize = aSize * show * uPx * uScale / (-mv.z);',
+      '  vC = aColor;',
+      '  vTw = 0.72 + 0.28 * sin(uTime * 1.8 + aPhase * 6.2831);',
+      '}'
+    ].join('\n'),
+    fragmentShader: pointMat.fragmentShader
+  });
+
+  /* ---------- helpers ---------- */
+  function Cloud() { this.p = []; this.c = []; this.s = []; this.h = []; this.a = []; }
+  Cloud.prototype.add = function (x, y, z, r, g, b, s, at) {
+    this.p.push(x, y, z); this.c.push(r, g, b); this.s.push(s); this.h.push(Math.random()); this.a.push(at || 0);
+  };
+  Cloud.prototype.points = function (mat) {
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
+    g.setAttribute('aColor', new THREE.Float32BufferAttribute(this.c, 3));
+    g.setAttribute('aSize', new THREE.Float32BufferAttribute(this.s, 1));
+    g.setAttribute('aPhase', new THREE.Float32BufferAttribute(this.h, 1));
+    g.setAttribute('aAt', new THREE.Float32BufferAttribute(this.a, 1));
+    var pt = new THREE.Points(g, mat || pointMat);
+    pt.frustumCulled = false;
+    return pt;
+  };
+
+  function bez(P0, P1, P2, t) {
+    var u = 1 - t;
+    return new THREE.Vector3(
+      u * u * P0.x + 2 * u * t * P1.x + t * t * P2.x,
+      u * u * P0.y + 2 * u * t * P1.y + t * t * P2.y,
+      u * u * P0.z + 2 * u * t * P1.z + t * t * P2.z
+    );
+  }
+  function bezT(P0, P1, P2, t) {
+    var a = P1.clone().sub(P0).multiplyScalar(2 * (1 - t));
+    var b = P2.clone().sub(P1).multiplyScalar(2 * t);
+    return a.add(b).normalize();
+  }
+
+  /* ---------- rosa ---------- */
+  var TINT = [1.0, 0.08, 0.16];
+  var WHITE = [0.95, 0.97, 1.0];
+
+  // Cada pétalo es una elipse curva que envuelve el centro. Las capas van de un
+  // capullo cerrado (adentro) a pétalos abiertos con la punta enrollada (afuera).
+  function roseHead() {
+    var c = new Cloud();
+    var layers = [
+      { n: 3, r0: 0.12, r1: 0.70, y0: 1.00, h: 1.6, w: 2.20, curl: 0.0, pts: 90 },
+      { n: 5, r0: 0.45, r1: 1.35, y0: 0.75, h: 1.7, w: 1.50, curl: 0.1, pts: 120 },
+      { n: 5, r0: 0.85, r1: 2.05, y0: 0.50, h: 1.7, w: 1.30, curl: 0.3, pts: 145 },
+      { n: 6, r0: 1.30, r1: 2.85, y0: 0.30, h: 1.5, w: 1.10, curl: 0.6, pts: 170 },
+      { n: 7, r0: 1.80, r1: 3.60, y0: 0.12, h: 1.2, w: 0.95, curl: 1.0, pts: 210 }
+    ];
+    var spin = Math.random() * 6.2832;
+    layers.forEach(function (ly, li) {
+      var off = spin + li * 0.9;
+      for (var j = 0; j < ly.n; j++) {
+        var phi = off + (j / ly.n) * 6.2832 + (Math.random() - 0.5) * 0.25;
+        for (var k = 0; k < ly.pts; k++) {
+          var edge = Math.random() < 0.35;
+          var s, q;
+          if (edge) {
+            var psi = Math.random() * 6.2832;
+            s = Math.max(0, Math.min(1, 0.55 + 0.5 * Math.cos(psi)));
+            q = Math.sin(psi);
+          } else {
+            s = Math.pow(Math.random(), 0.85);
+            var span = Math.sqrt(Math.max(0, 1 - Math.pow((s - 0.55) / 0.5, 2)));
+            q = (Math.random() * 2 - 1) * span;
+          }
+          var tip = Math.pow(Math.max(0, s - 0.6) / 0.4, 2);
+          var rho = ly.r0 + (ly.r1 - ly.r0) * Math.pow(s, 1.15) + ly.curl * 0.35 * tip;
+          var y = ly.y0 + ly.h * Math.sin(s * Math.PI * 0.5) - ly.curl * 0.55 * tip
+            + 0.1 * Math.sin(5 * q + li) * s * s * ly.curl;
+          var th = phi + q * ly.w * 0.5;
+          var jit = 0.05;
+          var tt = (li + s * 0.9) / 5;
+          var kk = Math.pow(tt, 0.6);
+          var br = edge ? 1.3 : 0.85;
+          c.add(Math.cos(th) * rho + (Math.random() - 0.5) * jit,
+            y + (Math.random() - 0.5) * jit,
+            Math.sin(th) * rho + (Math.random() - 0.5) * jit,
+            (WHITE[0] + (TINT[0] - WHITE[0]) * kk) * br,
+            (WHITE[1] + (TINT[1] - WHITE[1]) * kk) * br,
+            (WHITE[2] + (TINT[2] - WHITE[2]) * kk) * br,
+            edge ? 1.7 + Math.random() * 0.9 : 1.1 + Math.random() * 0.9);
+        }
+      }
+    });
+    return c;
+  }
+
+  function colorPetals() {
+    var arr = petalGeo.attributes.aColor.array;
+    petalList.forEach(function (p, i) {
+      var base = p.gold ? [1.0, 0.8, 0.2] : [TINT[0] * 0.85 + 0.15, TINT[1] * 0.85 + 0.15, TINT[2] * 0.85 + 0.15];
+      arr[i * 3] = base[0]; arr[i * 3 + 1] = base[1]; arr[i * 3 + 2] = base[2];
+    });
+    petalGeo.attributes.aColor.needsUpdate = true;
+  }
+
+  /* ---------- girasol ---------- */
+  function sunflower() {
+    var c = new Cloud();
+    var Rd = 2.3, ga = 2.39996, nd = 1500, i, m;
+    for (i = 0; i < nd; i++) {
+      var r = Rd * Math.sqrt((i + 0.5) / nd), a = i * ga;
+      var y = 0.35 * (1 - (r / Rd) * (r / Rd));
+      m = Math.random(); m = m * m;
+      c.add(Math.cos(a) * r, y, Math.sin(a) * r,
+        0.45 + 0.55 * m, 0.2 + 0.45 * m, 0.03 + 0.09 * m, 1.3 + Math.random() * 1.0);
+    }
+    var layers = [
+      { n: 21, off: 0, L: 3.0, W: 0.62, y: 0 },
+      { n: 21, off: Math.PI / 21, L: 2.7, W: 0.55, y: -0.25 }
+    ];
+    layers.forEach(function (ly) {
+      for (var p = 0; p < ly.n; p++) {
+        var base = (p / ly.n) * 6.2832 + ly.off + (Math.random() - 0.5) * 0.05;
+        var cb = Math.cos(base), sb = Math.sin(base);
+        for (var k = 0; k < 95; k++) {
+          var s = Math.random();
+          var w = ly.W * Math.sin(Math.PI * Math.pow(s, 0.75));
+          var edge = Math.random() < 0.45;
+          var side = edge ? (Math.random() < 0.5 ? -1 : 1) : (Math.random() * 2 - 1);
+          var lat = side * w;
+          var rr = Rd * 0.92 + s * ly.L;
+          var yy = ly.y - 0.11 * s * s * ly.L + 0.3 * lat * lat;
+          var br = edge ? 1.25 : 0.9;
+          c.add(cb * rr - sb * lat, yy, sb * rr + cb * lat,
+            Math.min(1, br), Math.min(1, (0.78 - 0.3 * s) * br), 0.06 * br,
+            edge ? 1.9 : 1.4);
+        }
+      }
+    });
+    return c;
+  }
+
+  /* ---------- tallos y hojas ---------- */
+  var green = new Cloud();
+
+  function addStem(P0, P1, P2, n, jit, size) {
+    for (var i = 0; i < n; i++) {
+      var t = Math.random();
+      var q = bez(P0, P1, P2, t);
+      var a = Math.random() * 6.2832, rr = Math.random() * jit;
+      green.add(q.x + Math.cos(a) * rr, q.y, q.z + Math.sin(a) * rr,
+        0.12 + Math.random() * 0.1, 0.75 + Math.random() * 0.25, 0.3 + Math.random() * 0.15,
+        size * (0.7 + Math.random() * 0.8), curDelay + t * STEM_DUR);
+    }
+  }
+
+  function addLeaf(P0, P1, P2, t, side, L, Wd, n) {
+    var C = bez(P0, P1, P2, t), T = bezT(P0, P1, P2, t);
+    var S = new THREE.Vector3().crossVectors(T, new THREE.Vector3(0, 0, 1));
+    if (S.lengthSq() < 1e-4) S.set(1, 0, 0);
+    S.normalize().multiplyScalar(side);
+    var D = S.clone().multiplyScalar(0.85).add(T.clone().multiplyScalar(0.5)).normalize();
+    var Wv = new THREE.Vector3().crossVectors(T, D).normalize();
+    for (var i = 0; i < n; i++) {
+      var a = Math.pow(Math.random(), 0.9);
+      var edge = Math.random() < 0.4, mid = Math.random() < 0.12;
+      var b = mid ? 0 : (edge ? (Math.random() < 0.5 ? -1 : 1) : (Math.random() * 2 - 1));
+      var w = Wd * Math.sin(Math.PI * Math.pow(a, 0.8)) * b;
+      var g = 0.7 + Math.random() * 0.3;
+      green.add(
+        C.x + D.x * a * L + Wv.x * w,
+        C.y + D.y * a * L + Wv.y * w - 0.14 * a * a * L,
+        C.z + D.z * a * L + Wv.z * w,
+        0.18 + 0.12 * Math.random(), g, 0.4 + 0.15 * Math.random(),
+        (edge || mid) ? 2.0 : 1.5, curDelay + t * STEM_DUR + 0.15 + a * 0.7);
+    }
+  }
+
+  /* ---------- armado del ramo ---------- */
+  var G = new THREE.Vector3(0, -12.5, 0);
+  var up = new THREE.Vector3(0, 1, 0);
+
+  function place(pt, pos, dir, scale) {
+    pt.position.copy(pos);
+    pt.quaternion.setFromUnitVectors(up, dir.clone().normalize());
+    pt.scale.setScalar(0.001);
+    heads.push({ pt: pt, s: scale });
+    flowersGroup.add(pt);
+  }
+
+  // girasol al centro
+  var sfPos = new THREE.Vector3(0, 3.5, 3.5);
+  var sfDir = new THREE.Vector3(0, 0.35, 1).normalize();
+  var sf = sunflower().points();
+  place(sf, sfPos, sfDir, 1);
+  (function () {
+    var P0 = G.clone(), P2 = sfPos.clone().sub(sfDir.clone().multiplyScalar(0.3));
+    var P1 = new THREE.Vector3(0, P0.y + (P2.y - P0.y) * 0.55, P2.z * 0.15);
+    heads[0].curve = [P0, P1, P2]; heads[0].delay = 0; curDelay = 0;
+    addStem(P0, P1, P2, 780, 0.11, 1.6);
+    addLeaf(P0, P1, P2, 0.38, 1, 3.4, 1.2, 320);
+    addLeaf(P0, P1, P2, 0.52, -1, 3.2, 1.1, 300);
+  })();
+
+  // rosas alrededor
+  var roseCfg = [
+    [-9, 2.8, 1.5, 0.95],
+    [9, 3.0, 1.0, 0.95],
+    [-5.2, 9.6, -1.0, 0.9],
+    [5.4, 9.4, -1.5, 0.9],
+    [0, 12.0, -3.0, 0.85],
+    [-3.6, -1.5, 6.2, 0.85],
+    [3.8, -1.8, 6.5, 0.85]
+  ];
+  roseCfg.forEach(function (cfg, idx) {
+    var pos = new THREE.Vector3(cfg[0], cfg[1], cfg[2]);
+    var dir = pos.clone().sub(G).normalize();
+    dir.lerp(up, 0.3); dir.z += 0.4; dir.normalize();
+    var pt = roseHead().points();
+    place(pt, pos, dir, cfg[3]);
+
+    var P0 = G.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.8, 0, (Math.random() - 0.5) * 0.8));
+    var P2 = pos.clone();
+    var P1 = new THREE.Vector3(P2.x * 0.25, P0.y + (P2.y - P0.y) * 0.55, P2.z * 0.25);
+    var hd = heads[heads.length - 1];
+    hd.curve = [P0, P1, P2]; hd.delay = 0.3 + idx * 0.25; curDelay = hd.delay;
+    addStem(P0, P1, P2, 520, 0.05, 1.3);
+    var sd = cfg[0] === 0 ? 1 : (cfg[0] > 0 ? 1 : -1);
+    addLeaf(P0, P1, P2, 0.5, sd, 2.3, 0.85, 220);
+    if (idx < 4) addLeaf(P0, P1, P2, 0.7, -sd, 1.9, 0.7, 170);
+  });
+
+  // listón dorado
+  (function () {
+    for (var i = 0; i < 260; i++) {
+      var a = Math.random() * 6.2832;
+      var j = 0.06 * (Math.random() - 0.5);
+      green.add(Math.cos(a) * (1.5 + j), -9 + (Math.random() - 0.5) * 0.3, Math.sin(a) * (1.25 + j),
+        1.0, 0.82, 0.38, 1.6 + Math.random() * 0.8, 0.4 + Math.random() * 0.5);
+    }
+    [-1, 1].forEach(function (sd) {
+      for (var k = 0; k < 120; k++) {
+        var t = Math.random();
+        green.add(sd * (0.5 + t * 1.6) + (Math.random() - 0.5) * 0.08,
+          -9.3 - t * 2.4 + Math.sin(t * 5) * 0.2,
+          1.2 + t * 0.6,
+          1.0, 0.82, 0.38, 1.4 + Math.random() * 0.6, 0.9 + t * 0.9);
+      }
+    });
+  })();
+
+  stemsGroup.add(green.points(stemMat));
+
+  /* ---------- pétalos que caen ---------- */
+  var PN = 70;
+  var petalList = [];
+  var petalGeo = new THREE.BufferGeometry();
+  var pPos = new Float32Array(PN * 3);
+  var pCol = new Float32Array(PN * 3);
+  var pSize = new Float32Array(PN);
+  var pRot = new Float32Array(PN);
+  var pSpin = new Float32Array(PN);
+  for (var i = 0; i < PN; i++) {
+    pPos[i * 3] = (Math.random() - 0.5) * 34;
+    pPos[i * 3 + 1] = -14 + Math.random() * 30;
+    pPos[i * 3 + 2] = -8 + Math.random() * 18;
+    pSize[i] = 6 + Math.random() * 9;
+    pRot[i] = Math.random() * 6.28;
+    pSpin[i] = (Math.random() - 0.5) * 1.6;
+    petalList.push({ v: 0.8 + Math.random() * 1.3, sw: Math.random() * 6.28, gold: Math.random() < 0.18 });
+  }
+  petalGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  petalGeo.setAttribute('aColor', new THREE.BufferAttribute(pCol, 3));
+  petalGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1));
+  petalGeo.setAttribute('aRot', new THREE.BufferAttribute(pRot, 1));
+  petalGeo.setAttribute('aSpin', new THREE.BufferAttribute(pSpin, 1));
+  var petals = new THREE.Points(petalGeo, petalMat);
+  petals.frustumCulled = false;
+  world.add(petals);
+
+  colorPetals();
+
+  /* ---------- arrastre ---------- */
+  var targetYaw = 0, yaw = 0, targetPitch = 0.12, pitch = 0.12;
+  var dragging = false, lx = 0, ly = 0;
+  window.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('button')) return;
+    dragging = true; lx = e.clientX; ly = e.clientY;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    targetYaw += (e.clientX - lx) * 0.006;
+    targetPitch = Math.max(-0.35, Math.min(0.5, targetPitch + (e.clientY - ly) * 0.004));
+    lx = e.clientX; ly = e.clientY;
+  });
+  function endDrag() { dragging = false; }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  /* ---------- tamaño ---------- */
+  function resize() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    var dist = Math.max(40, 34 / camera.aspect);
+    camera.position.set(0, 2, dist);
+    camera.lookAt(0, 1.5, 0);
+    camera.updateProjectionMatrix();
+    shared.uPx.value = dpr;
+    shared.uScale.value = 68 * Math.max(0.55, Math.min(1.4, h / 800)) * (40 / dist) * (dist / 40);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ---------- animación ---------- */
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    var t = now / 1000;
+    shared.uTime.value = t;
+
+    /* Crecimiento progresivo */
+
+if (crecimientoActivo) {
+    var tiempo = (now - inicioCrecimiento) / 1000;
+    shared.uGrowT.value = tiempo;
+
+    for (var hi = 0; hi < heads.length; hi++) {
+        var hh = heads[hi];
+        // El capullo viaja en la punta del tallo mientras este sube.
+        var gr = Math.min(Math.max((tiempo - hh.delay) / STEM_DUR, 0), 1);
+        hh.pt.position.copy(bez(hh.curve[0], hh.curve[1], hh.curve[2], gr));
+        // Al llegar arriba, la flor se abre.
+        var fl = easeOutCubic(Math.min(Math.max((tiempo - hh.delay - STEM_DUR) / BLOOM_DUR, 0), 1));
+        var kk = tiempo < hh.delay ? 0.001 : (0.12 + 0.2 * gr) + 0.68 * fl;
+        hh.pt.scale.setScalar(hh.s * kk);
+    }
+
+    if (tiempo >= GROW_END) {
+        shared.uGrowT.value = 999;
+        crecimientoActivo = false;
+    }
+}
+
+    yaw += (targetYaw - yaw) * 0.12;
+    pitch += (targetPitch - pitch) * 0.12;
+    world.rotation.y = yaw + Math.sin(t * 0.25) * 0.4 * motion;
+    world.rotation.x = pitch;
+    bouquet.position.y = Math.sin(t * 0.8) * 0.2 * motion;
+
+    var pa = petalGeo.attributes.position.array;
+    for (var i = 0; i < PN; i++) {
+      var p = petalList[i];
+      pa[i * 3 + 1] -= p.v * dt * motion;
+      pa[i * 3] += Math.sin(t * 0.7 + p.sw) * 0.35 * dt * motion;
+      if (pa[i * 3 + 1] < -15) {
+        pa[i * 3 + 1] = 16;
+        pa[i * 3] = (Math.random() - 0.5) * 34;
+      }
+    }
+    petalGeo.attributes.position.needsUpdate = true;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- inicio con audio ---------- */
+
+var botonAudio = document.getElementById("escuchar-audio");
+var audioVoz = document.getElementById("audio-voz");
+var musicaRamo = document.getElementById("musica-ramo");
+var pantallaInicio = document.getElementById("inicio-ramo");
+
+botonAudio.addEventListener("click", function () {
+
+    botonAudio.disabled = true;
+    botonAudio.textContent = "Escuchando... ❤️";
+
+    // Preparamos la música sin que se escuche todavía.
+    musicaRamo.volume = 0.45;
+    musicaRamo.muted = true;
+    musicaRamo.currentTime = 0;
+
+    musicaRamo.play().catch(function () {
+        musicaRamo.pause();
+    });
+
+    // Reproducimos el audio de voz.
+    audioVoz.play().catch(function () {
+        botonAudio.disabled = false;
+        botonAudio.textContent = "Volver a intentar ❤️";
+        musicaRamo.pause();
+    });
+
+});
+
+audioVoz.addEventListener("ended", function () {
+
+    // Ocultamos la pantalla inicial.
+    pantallaInicio.style.opacity = "0";
+
+    setTimeout(function () {
+        pantallaInicio.style.display = "none";
+    }, 1000);
+
+    // Comienza a escucharse la música.
+    musicaRamo.currentTime = 0;
+    musicaRamo.muted = false;
+
+    // Comienza el crecimiento del ramo.
+    iniciarCrecimiento();
+
+});
+
+})();
+</script>
+
+</body></html>

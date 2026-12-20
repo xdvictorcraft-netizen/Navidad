@@ -1,0 +1,1380 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 65%, #10251d 0%, #07130f 35%, #030807 75%, #010303 100%);
+    font-family: Georgia, serif;
+    color: white;
+}
+
+#universo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#encabezado {
+    position: fixed;
+    top: 7%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#encabezado h1 {
+    color: #ffe5c1;
+    font-size: clamp(25px, 5vw, 42px);
+    font-weight: normal;
+    text-shadow: 0 0 12px #ffb85c, 0 0 30px #e65d35;
+}
+
+#encabezado p {
+    margin-top: 12px;
+    color: #e9d6b5;
+    font-size: 14px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+#contador-amor {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: max-content;
+    max-width: 94%;
+    padding: 10px 18px;
+    text-align: center;
+    color: #ffe5ed;
+    background: rgba(15, 35, 27, 0.65);
+    border: 1px solid rgba(255, 210, 160, 0.35);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(255, 190, 100, 0.15);
+}
+
+#contador-amor p {
+    font-size: 12px;
+    margin-bottom: 7px;
+    letter-spacing: 1px;
+}
+
+#tiempo-juntos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    #encabezado {
+        top: 9%;
+    }
+
+    #encabezado h1 {
+        font-size: 27px;
+    }
+
+    #encabezado p {
+        font-size: 11px;
+    }
+
+    #contador-amor {
+        bottom: 10px;
+        padding: 9px 12px;
+    }
+
+    #tiempo-juntos {
+        gap: 7px;
+        font-size: 10px;
+    }
+}
+
+/* ================= REGALOS ================= */
+
+#regalos {
+    position: fixed;
+    z-index: 4;
+    bottom: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(95%, 750px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.regalo {
+    position: relative;
+    width: 75px;
+    height: 95px;
+    flex-shrink: 0;
+
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    transition: transform 0.3s ease;
+}
+
+.regalo:hover:not(:disabled) {
+    transform: translateY(-8px) scale(1.08);
+}
+
+.caja {
+    position: relative;
+    display: block;
+    width: 45px;
+    height: 35px;
+    background: var(--color);
+    border-radius: 4px;
+    box-shadow: 0 0 15px var(--brillo);
+}
+
+.tapa {
+    position: absolute;
+    top: -7px;
+    left: -4px;
+    width: 53px;
+    height: 10px;
+    background: var(--color-tapa);
+    border-radius: 3px;
+}
+
+.cinta {
+    position: absolute;
+    left: 18px;
+    top: -7px;
+    width: 9px;
+    height: 42px;
+    background: #ffe8a3;
+}
+
+.fecha {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #ffe8c8;
+    white-space: nowrap;
+}
+
+.candado {
+    position: absolute;
+    top: 5px;
+    right: 0;
+    font-size: 15px;
+    filter: drop-shadow(0 0 5px black);
+}
+
+.regalo:disabled {
+    cursor: default;
+    filter: brightness(0.65);
+}
+
+.regalo.disponible {
+    animation: flotarRegalo 2.5s ease-in-out infinite;
+}
+
+.regalo.disponible .candado {
+    display: none;
+}
+
+.regalo-20 {
+    --color: #b51e32;
+    --color-tapa: #e43e4e;
+    --brillo: #ff475c;
+}
+
+.regalo-21 {
+    --color: #167a45;
+    --color-tapa: #27ad68;
+    --brillo: #3cff9a;
+}
+
+.regalo-22 {
+    --color: #e8e9ed;
+    --color-tapa: #ffffff;
+    --brillo: #bceaff;
+}
+
+.regalo-23 {
+    --color: #263d78;
+    --color-tapa: #5478c5;
+    --brillo: #719bff;
+}
+
+.regalo-24 {
+    --color: #d92355;
+    --color-tapa: #ff8eaa;
+    --brillo: #ff477e;
+}
+
+.regalo-25 {
+    --color: #7136a8;
+    --color-tapa: #a66be0;
+    --brillo: #c78aff;
+}
+
+.regalo-enero {
+    --color: #b88b32;
+    --color-tapa: #f5d77b;
+    --brillo: #ffe8a0;
+}
+
+/* Caja de corazón para el aniversario */
+
+.regalo-24 .corazon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #ff7799, #bd1748);
+    clip-path: polygon(
+        50% 95%, 10% 53%, 3% 35%,
+        8% 17%, 25% 8%, 42% 15%,
+        50% 28%, 58% 15%, 75% 8%,
+        92% 17%, 97% 35%, 90% 53%
+    );
+    font-size: 0;
+}
+
+@keyframes flotarRegalo {
+    0%, 100% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: -5px;
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+    #regalos {
+        bottom: 100px;
+        gap: 3px;
+        width: 100%;
+        padding: 0 5px;
+    }
+
+    .regalo {
+        width: 13.5%;
+        height: 85px;
+    }
+
+    .caja {
+        transform: scale(0.8);
+    }
+
+    .regalo-24 .corazon {
+        transform: scale(0.8);
+    }
+    
+
+    .fecha {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .candado {
+        right: -2px;
+        top: 5px;
+        font-size: 12px;
+    }
+}
+
+/* Moños de los regalos */
+
+.regalo:not(.regalo-24) .caja::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 9px;
+    top: -16px;
+    left: 8px;
+    border: 3px solid #ffe8a3;
+    border-radius: 80% 20% 80% 20%;
+    transform: rotate(25deg);
+    z-index: 2;
+}
+
+.regalo:not(.regalo-24) .caja::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 9px;
+    top: -16px;
+    right: 8px;
+    border: 3px solid #ffe8a3;
+    border-radius: 20% 80% 20% 80%;
+    transform: rotate(-25deg);
+    z-index: 2;
+}
+
+/* Ventana de regalo bloqueado */
+
+#ventana-bloqueo {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+#ventana-bloqueo.mostrar {
+    display: flex;
+}
+
+.mensaje-bloqueo {
+    width: min(85%, 350px);
+    padding: 30px 22px;
+    text-align: center;
+    background: linear-gradient(145deg, #173528, #091a13);
+    border: 1px solid rgba(255, 220, 170, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 190, 100, 0.2);
+    animation: aparecerMensaje 0.35s ease;
+}
+
+.candado-grande {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.mensaje-bloqueo h2 {
+    color: #ffe5c1;
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.mensaje-bloqueo p {
+    color: #e9d6b5;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#cerrar-bloqueo {
+    margin-top: 22px;
+    padding: 9px 25px;
+    border: 1px solid #d8b77d;
+    border-radius: 20px;
+    background: rgba(255, 220, 170, 0.1);
+    color: #ffe5c1;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ================= APERTURA DEL REGALO ================= */
+
+.regalo-21.abriendo {
+    animation: sacudirRegalo 0.5s ease;
+    pointer-events: none;
+}
+
+.regalo-21.abriendo .caja {
+    animation: elevarCaja 0.8s ease forwards;
+}
+
+.regalo-21.abriendo .tapa {
+    animation: abrirTapa 0.8s ease forwards;
+}
+
+@keyframes sacudirRegalo {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    25% {
+        transform: translateY(-5px) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+    75% {
+        transform: translateY(-5px) rotate(-3deg);
+    }
+}
+
+@keyframes elevarCaja {
+    to {
+        transform: translateY(-12px) scale(1.15);
+        opacity: 0.7;
+    }
+}
+
+@keyframes abrirTapa {
+    to {
+        transform: translateY(-35px) rotate(-25deg);
+        opacity: 0;
+    }
+}
+
+/* ================= CUPÓN DEL 21 ================= */
+
+#ventana-cupon-21 {
+    position: fixed;
+    inset: 0;
+    z-index: 12;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+#ventana-cupon-21.mostrar {
+    display: flex;
+    animation: aparecerCupon 0.5s ease;
+}
+
+.contenido-cupon-21 {
+    position: relative;
+    width: min(100%, 390px);
+    padding: 28px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #183b2c, #07170f);
+    border: 1px solid rgba(255, 220, 170, 0.4);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(255, 190, 100, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#cerrar-cupon-21 {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.adorno-cupon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.contenido-cupon-21 h2 {
+    color: #ffe5c1;
+    font-weight: normal;
+    font-size: 24px;
+}
+
+.contenido-cupon-21 > p {
+    color: #e9d6b5;
+    font-size: 13px;
+    margin: 8px 0 22px;
+}
+
+.cupon-21 {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 18px;
+    color: #663b35;
+    background: linear-gradient(145deg, #fff4e5, #f7d9c8);
+    border: 2px dashed #c77d78;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.etiqueta-cupon {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a34e58;
+}
+
+.cupon-21 h3 {
+    margin: 15px 0 22px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #9c354f;
+}
+
+.detalle-cupon {
+    padding: 15px 8px;
+    border-top: 1px solid rgba(156, 53, 79, 0.3);
+    border-bottom: 1px solid rgba(156, 53, 79, 0.3);
+    line-height: 1.6;
+}
+
+.vencimiento-cupon {
+    margin-top: 18px;
+    font-size: 11px;
+    color: #8b5050;
+}
+
+.decoracion-cupon {
+    margin-top: 12px;
+    font-size: 25px;
+    color: #c77d78;
+}
+
+#descargar-cupon-21 {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: 1px solid #e5c18b;
+    border-radius: 25px;
+    background: #b77b42;
+    color: white;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+@keyframes aparecerCupon {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ================= ROMPECABEZAS DEL 23 ================= */
+
+#ventana-rompecabezas-23 {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(10px);
+}
+
+#ventana-rompecabezas-23.mostrar {
+    display: flex;
+    animation: aparecerCupon 0.5s ease;
+}
+
+.contenido-rompecabezas {
+    position: relative;
+    width: min(100%, 440px);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #183b2c, #07170f);
+    border: 1px solid rgba(255, 220, 170, 0.4);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(255, 190, 100, 0.2);
+}
+
+#cerrar-rompecabezas-23 {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.adorno-rompecabezas {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.contenido-rompecabezas h2 {
+    color: #ffe5c1;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.contenido-rompecabezas > p {
+    color: #e9d6b5;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0 20px;
+}
+
+/* Tablero */
+
+#tablero-rompecabezas {
+    width: min(100%, 340px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    background: #d9b982;
+    border: 1px solid rgba(255, 230, 180, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.pieza-rompecabezas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: url("img/rompecabezas/rompecabezas-23.jpeg");
+    background-size: 300% 300%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    cursor: grab;
+    touch-action: none;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.pieza-rompecabezas:active {
+    cursor: grabbing;
+}
+
+.pieza-rompecabezas.seleccionada {
+    outline: 3px solid #ffe5a0;
+    transform: scale(0.94);
+    z-index: 2;
+}
+
+.pieza-rompecabezas.correcta {
+    cursor: default;
+}
+
+#progreso-rompecabezas {
+    margin-top: 18px;
+    color: #ffe5c1;
+    font-size: 14px;
+}
+
+.mensaje-rompecabezas {
+    color: #d9c6a8;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* ================= CUPÓN DE FRESAS CON CREMA ================= */
+
+#reclamar-sorpresa-23 {
+    display: none;
+    margin: 18px auto 0;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #e88b9d, #b94c69);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(232, 139, 157, 0.3);
+}
+
+#reclamar-sorpresa-23.mostrar {
+    display: block;
+    animation: aparecerCupon 0.6s ease;
+}
+
+#ventana-cupon-23 {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(10px);
+}
+
+#ventana-cupon-23.mostrar {
+    display: flex;
+    animation: aparecerCupon 0.5s ease;
+}
+
+.contenido-cupon-23 {
+    position: relative;
+    width: min(100%, 430px);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #fff0e8, #f8d6d9);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(255, 150, 170, 0.25);
+}
+
+#cerrar-cupon-23 {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: #a34458;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.adorno-cupon-23 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.contenido-cupon-23 h2 {
+    color: #a34458;
+    font-size: 25px;
+}
+
+.contenido-cupon-23 > p {
+    color: #713b48;
+    margin: 10px 0 18px;
+}
+
+.cupon-23 {
+    position: relative;
+    padding: 25px 18px;
+    background: #fffaf5;
+    border: 2px dashed #d98b9b;
+    border-radius: 15px;
+    color: #713b48;
+    box-shadow: 0 5px 15px rgba(150, 70, 90, 0.12);
+}
+
+.etiqueta-cupon-23 {
+    color: #a34458;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.fresas-cupon {
+    font-size: 55px;
+    margin: 12px 0;
+}
+
+.cupon-23 h3 {
+    color: #a34458;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.detalle-cupon-23 {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.frase-cupon-23 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.vencimiento-cupon-23 {
+    padding-top: 12px;
+    border-top: 1px solid #e7c2c8;
+    font-size: 12px;
+    color: #965765;
+}
+
+.decoracion-cupon-23 {
+    color: #d77d91;
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+#descargar-cupon-23 {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #b94c69;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.condiciones-cupon-23 {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px dashed #e7c2c8;
+    text-align: left;
+    color: #965765;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.condiciones-cupon-23 strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.condiciones-cupon-23 p {
+    margin: 0;
+}
+
+
+/* ================= TESORO DEL 22 ================= */
+
+#ventana-tesoro-22 {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(10px);
+}
+
+#ventana-tesoro-22.mostrar {
+    display: flex;
+    animation: aparecerCupon 0.5s ease;
+}
+
+.contenido-tesoro-22 {
+    position: relative;
+    width: min(100%, 430px);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 32px 22px;
+    text-align: center;
+    background: linear-gradient(145deg, #f9eddf, #ead4c0);
+    border: 2px solid #c9a58b;
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(221, 175, 135, 0.25);
+}
+
+#cerrar-tesoro-22 {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: #805b50;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.adorno-tesoro-22 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.contenido-tesoro-22 h2 {
+    color: #805044;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.introduccion-tesoro {
+    color: #76594e;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 15px 0 22px;
+}
+
+.adivinanza-tesoro {
+    padding: 20px 15px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px dashed #bd927e;
+    border-radius: 14px;
+}
+
+.adivinanza-tesoro span {
+    color: #a36d63;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.adivinanza-tesoro p {
+    color: #65483f;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.indicacion-tesoro {
+    color: #966c62;
+    font-size: 11px;
+    margin: 18px 0 12px;
+}
+
+#respuesta-tesoro-22 {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9a58b;
+    border-radius: 10px;
+    background: #fffaf5;
+    color: #65483f;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+}
+
+#comprobar-tesoro-22 {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #a96d68, #805044);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#mensaje-error-tesoro {
+    min-height: 18px;
+    margin-top: 10px;
+    color: #a34458;
+    font-size: 12px;
+}
+
+#resultado-tesoro-22 {
+    display: none;
+    margin-top: 22px;
+    padding: 20px 15px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 15px;
+    animation: aparecerCupon 0.7s ease;
+}
+
+#resultado-tesoro-22.mostrar {
+    display: block;
+}
+
+.adorno-correcto {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#resultado-tesoro-22 h3 {
+    color: #a34458;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+#resultado-tesoro-22 p {
+    color: #76594e;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 10px 0;
+}
+
+.sello-tesoro {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 18px;
+    border: 2px solid #bd7774;
+    border-radius: 50%;
+    color: #a34458;
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+/* ================= RAMO DE LUZ DEL 24 ================= */
+
+#ventana-ramo-24 {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.95);
+}
+
+#ventana-ramo-24.mostrar {
+    display: flex;
+    animation: aparecerCupon 0.5s ease;
+}
+
+.contenido-ramo-24 {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #020509;
+}
+
+#iframe-ramo-24 {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+#cerrar-ramo-24 {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ================= AUDIO DEL 20 DE DICIEMBRE ================= */
+
+#ventana-audio-20 {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.92);
+}
+
+#ventana-audio-20.mostrar {
+    display: flex;
+    animation: aparecerCupon 0.5s ease;
+}
+
+.contenido-audio-20 {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    padding: 45px 25px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(145deg, #173b32, #071b19);
+    border: 1px solid rgba(255, 215, 150, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 215, 150, 0.15);
+}
+
+.contenido-audio-20 h2 {
+    color: #ffe0a3;
+    margin-bottom: 18px;
+}
+
+.contenido-audio-20 p {
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+#reproducir-audio-20 {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 25px;
+    background: #d9a84e;
+    color: #271b0b;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#cerrar-audio-20 {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* ================= CARTA DE NAVIDAD DEL 25 ================= */
+
+#ventana-carta-25 {
+    position: fixed;
+    inset: 0;
+    z-index: 36;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.94);
+}
+
+#ventana-carta-25.mostrar {
+    display: flex;
+    animation: aparecerCupon 0.5s ease;
+}
+
+.contenido-carta-25 {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px 25px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(145deg, #173b32, #071b19);
+    border: 1px solid rgba(255, 215, 150, 0.4);
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(255, 215, 150, 0.15);
+}
+
+#cerrar-carta-25 {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Sobre */
+
+.sobre-25 {
+    position: relative;
+    width: 190px;
+    height: 125px;
+    margin: 35px auto 20px;
+    cursor: pointer;
+    perspective: 600px;
+}
+
+.cuerpo-sobre-25 {
+    position: absolute;
+    inset: 0;
+    background: #a92336;
+    border: 2px solid #e5bd75;
+    border-radius: 5px;
+}
+
+.tapa-sobre-25 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 0;
+    height: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 75px solid #d34b57;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+}
+
+.corazon-sobre-25 {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    z-index: 3;
+    width: 100%;
+    font-size: 25px;
+}
+
+.sobre-25.abierto .tapa-sobre-25 {
+    transform: rotateX(180deg);
+}
+
+/* Carta */
+
+.carta-25 {
+    display: none;
+    margin-top: 25px;
+    padding: 30px 22px;
+    text-align: left;
+    color: #493725;
+    background: #fff5df;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    animation: aparecerCupon 0.8s ease;
+}
+
+.carta-25.mostrar {
+    display: block;
+}
+
+.carta-25 h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #a92336;
+}
+
+.carta-25 p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.instruccion-carta-25 {
+    color: #ffe0a3;
+    font-size: 15px;
+}
+
+/* ================= CARTA DE AÑO NUEVO ================= */
+
+#ventana-carta-enero {
+    position: fixed;
+    inset: 0;
+    z-index: 37;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.94);
+}
+
+#ventana-carta-enero.mostrar {
+    display: flex;
+    animation: aparecerCupon 0.5s ease;
+}
+
+.contenido-carta-enero {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px 25px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(145deg, #101d3b, #080d20);
+    border: 1px solid rgba(255, 215, 130, 0.55);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(255, 215, 130, 0.12);
+}
+
+#cerrar-carta-enero {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* Sobre */
+
+.sobre-enero {
+    position: relative;
+    width: 190px;
+    height: 125px;
+    margin: 35px auto 20px;
+    cursor: pointer;
+    perspective: 600px;
+}
+
+.cuerpo-sobre-enero {
+    position: absolute;
+    inset: 0;
+    background: #d6ae63;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+.tapa-sobre-enero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 75px solid #f0cf88;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+.sobre-enero.abierto .tapa-sobre-enero {
+    transform: rotateX(180deg);
+}
+
+.corazon-sobre-enero {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+    z-index: 4;
+}
+
+/* Instrucción */
+
+.instruccion-enero {
+    color: #f4dba5;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+/* Carta */
+
+.carta-enero {
+    display: none;
+    margin-top: 25px;
+    padding: 28px 22px;
+    text-align: left;
+    color: #302718;
+    background: linear-gradient(145deg, #fff8e8, #f2e4c5);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.carta-enero.mostrar {
+    display: block;
+    animation: aparecerCupon 0.8s ease;
+}
+
+.carta-enero h2 {
+    color: #9b7435;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.carta-enero p {
+    line-height: 1.8;
+    margin-bottom: 17px;
+}

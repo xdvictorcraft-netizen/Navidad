@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Universo 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="universo"></canvas>
+
+    <div id="encabezado">
+        <h1>Feliz Navidad, mi amor ♡</h1>
+        <p>Un pequeño universo creado para ti...</p>
+    </div>
+
+    <div id="contador-amor">
+        <p>Juntos desde hace...</p>
+        <div id="tiempo-juntos"></div>
+    </div>
+<div id="regalos">
+
+    <button class="regalo regalo-20" data-fecha="2026-12-20">
+        <span class="caja"><span class="tapa"></span><span class="cinta"></span></span>
+        <span class="fecha">20 DIC</span>
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="regalo regalo-21" data-fecha="2026-12-21">
+        <span class="caja"><span class="tapa"></span><span class="cinta"></span></span>
+        <span class="fecha">21 DIC</span>
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="regalo regalo-22" data-fecha="2026-12-22">
+        <span class="caja"><span class="tapa"></span><span class="cinta"></span></span>
+        <span class="fecha">22 DIC</span>
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="regalo regalo-23" data-fecha="2026-12-23">
+        <span class="caja"><span class="tapa"></span><span class="cinta"></span></span>
+        <span class="fecha">23 DIC</span>
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="regalo regalo-24" data-fecha="2026-12-24">
+        <span class="caja corazon">♥</span>
+        <span class="fecha">24 DIC</span>
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="regalo regalo-25" data-fecha="2026-12-25">
+        <span class="caja"><span class="tapa"></span><span class="cinta"></span></span>
+        <span class="fecha">25 DIC</span>
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="regalo regalo-enero" data-fecha="2027-01-01">
+        <span class="caja"><span class="tapa"></span><span class="cinta"></span></span>
+        <span class="fecha">01 ENE</span>
+        <span class="candado">🔒</span>
+    </button>
+
+</div>
+<!-- Ventana de regalo bloqueado -->
+<div id="ventana-bloqueo">
+    <div class="mensaje-bloqueo">
+        <div class="candado-grande">🔒</div>
+        <h2>Todavía no, mi amor ❤️</h2>
+        <p id="texto-bloqueo"></p>
+        <button id="cerrar-bloqueo">Cerrar</button>
+    </div>
+</div>
+<!-- Regalo del 21 de diciembre -->
+<div id="ventana-cupon-21">
+    <div class="contenido-cupon-21">
+
+        <button id="cerrar-cupon-21">×</button>
+
+        <div class="adorno-cupon">❤️</div>
+
+        <h2>Un regalito para ti</h2>
+        <p>Porque me encanta consentirte...</p>
+
+        <div class="cupon-21" id="imagen-cupon-21">
+            <span class="etiqueta-cupon">UN REGALO PARA TI</span>
+
+            <h3>Una comida especial</h3>
+
+            <div class="detalle-cupon">
+                <strong>Válido por:</strong>
+                <p>Una comida que tú elijas. ¡Yo invito!</p>
+            </div>
+
+            <div class="vencimiento-cupon">
+                Usar antes del 10 de febrero de 2027
+            </div>
+
+            <div class="decoracion-cupon">♡</div>
+        </div>
+
+        <button id="descargar-cupon-21">
+            Descargar mi cupón
+        </button>
+
+    </div>
+</div>
+
+<!-- Rompecabezas del 23 de diciembre -->
+<div id="ventana-rompecabezas-23">
+
+    <div class="contenido-rompecabezas">
+
+        <button id="cerrar-rompecabezas-23">×</button>
+
+        <div class="adorno-rompecabezas">🧩❤️</div>
+
+        <h2>Un recuerdo hecho dibujo ❤️</h2>
+
+        <p>
+           ¿Recuerdas esta fotografía? La convertí en un dibujo para guardar este momento de una manera especial.
+            Ahora tendrás que reconstruirlo pieza por pieza
+        </p>
+
+        <div id="tablero-rompecabezas">
+            <!-- Aquí aparecerán las 9 piezas -->
+        </div>
+
+        <div id="progreso-rompecabezas">
+            0 de 9 piezas colocadas
+        </div>
+
+        <p class="mensaje-rompecabezas">
+            Cada pieza guarda un pedacito de ese momento. ❤️
+        </p>
+        <button id="reclamar-sorpresa-23">
+        Reclamar mi sorpresa ❤️
+     </button>
+
+    </div>
+
+</div>
+
+<!-- Cupón de fresas con crema del 23 -->
+<div id="ventana-cupon-23">
+
+    <div class="contenido-cupon-23">
+
+        <button id="cerrar-cupon-23">×</button>
+
+        <div class="adorno-cupon-23">🍓❤️🍓</div>
+
+        <h2>Un antojito para ti</h2>
+
+        <p>Porque te mereces algo delicioso...</p>
+
+        <div class="cupon-23" id="imagen-cupon-23">
+
+            <span class="etiqueta-cupon-23">
+                ♡ UN REGALO PARA TI ♡
+            </span>
+
+            <div class="fresas-cupon">🍓</div>
+
+            <h3>Fresas con crema</h3>
+
+            <div class="detalle-cupon-23">
+                <strong>Válido por:</strong>
+                <p>¡Unas deliciosas fresas con crema!</p>
+            </div>
+
+            <p class="frase-cupon-23">
+                Porque hasta los antojitos son más bonitos si los compartimos. ❤️
+            </p>
+
+            <div class="vencimiento-cupon-23">
+                Usar antes del 10 de febrero de 2027
+            </div>
+
+            <div class="condiciones-cupon-23">
+            <strong>♡ CONDICIONES DE VALIDACIÓN:</strong>
+        <p>
+          En caso de que no se te antojen las fresas con crema,
+         este cupón también podrá ser canjeado por unos tostielotes
+         o cualquier otra botana disponible en la zona al momento
+          de realizar el canje. ♡
+           </p>
+        </div>
+
+            <div class="decoracion-cupon-23">♡</div>
+
+        </div>
+
+        <button id="descargar-cupon-23">
+            Descargar mi cupón
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Búsqueda del tesoro del 22 de diciembre -->
+<div id="ventana-tesoro-22">
+
+    <div class="contenido-tesoro-22">
+
+        <button id="cerrar-tesoro-22">×</button>
+
+        <div class="adorno-tesoro-22">💌✨</div>
+
+        <h2>Una pequeña misión, mi amor</h2>
+
+        <p class="introduccion-tesoro">
+            Tengo algo para ti, pero antes tendrás que
+            resolver una pequeña adivinanza.
+            ¡Presta mucha atención! ❤️
+        </p>
+
+        <div class="adivinanza-tesoro">
+            <span>♡ TU ADIVINANZA ♡</span>
+
+            <p>
+                Tengo palabras que no puedes escuchar,
+                sentimientos que puedes descubrir y
+                recuerdos que puedes guardar.
+                Estoy hecha para ti, pero no soy un
+                mensaje en tu celular.
+                <br><br>
+                ¿Qué soy?
+            </p>
+        </div>
+
+            <p class="indicacion-tesoro">
+            Escribe tu respuesta con letras minúsculas y sin acentos.
+            solo lo que es ejemplo:tortilla,calabaza. 🚫no una tortilla
+            </p>
+         <div id="zona-respuesta-tesoro">
+            <input
+                type="text"
+                id="respuesta-tesoro-22"
+                placeholder="Escribe tu respuesta..."
+                autocomplete="off"
+            >
+
+            <button id="comprobar-tesoro-22">
+                Comprobar respuesta ❤️
+            </button>
+
+            <p id="mensaje-error-tesoro"></p>
+        </div>
+
+        <div id="resultado-tesoro-22">
+
+            <div class="adorno-correcto">💗✨💗</div>
+
+            <h3>¡Correcto, mi amor!</h3>
+
+            <p>
+                ¡Es una carta! ❤️
+            </p>
+
+            <p>
+                Ahora puedes abrir la carta número 22
+                que te entregué.
+                Espero que te guste lo que escribí para ti.
+            </p>
+
+            <div class="sello-tesoro">♡ 22 ♡</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Ramo de luz del 24 de diciembre -->
+<div id="ventana-ramo-24">
+
+    <div class="contenido-ramo-24">
+
+        <button id="cerrar-ramo-24">×</button>
+
+        <iframe
+            id="iframe-ramo-24"
+            src="ramo-24.html"
+            title="Una sorpresa para ti"
+        ></iframe>
+
+    </div>
+
+</div>
+    <!-- Audio del 20 de diciembre -->
+<div id="ventana-audio-20">
+
+    <div class="contenido-audio-20">
+
+        <button id="cerrar-audio-20">×</button>
+
+        <h2>Un mensaje para ti, mi amor ❤️</h2>
+
+        <p>
+            Hay algo que quiero decirte y preparé este pequeño audio
+            especialmente para ti.
+        </p>
+
+        <button id="reproducir-audio-20">
+            Escuchar mi audio ❤️
+        </button>
+
+        <audio id="audio-20" preload="auto">
+            <source src="musica/audio-20.mp4" type="audio/mpeg">
+        </audio>
+
+    </div>
+
+</div>
+
+<!-- Carta de Navidad del 25 de diciembre -->
+<div id="ventana-carta-25">
+
+    <div class="contenido-carta-25">
+
+        <button id="cerrar-carta-25">×</button>
+
+        <div class="sobre-25" id="sobre-25">
+            <div class="tapa-sobre-25"></div>
+            <div class="cuerpo-sobre-25"></div>
+            <div class="corazon-sobre-25">❤️</div>
+        </div>
+
+        <p class="instruccion-carta-25">
+            Tengo algo especial para ti, mi amor.
+        </p>
+
+        <div id="carta-25" class="carta-25">
+
+            <h2>Para ti, mi regalo de Navidad ❤️🎄</h2>
+
+<p>Mi amor:</p>
+
+<p>Feliz Navidad, preciosa. ❤️</p>
+
+<p>
+    Hoy quiero dedicarte estas palabras porque hay algo que llevo en mi corazón y que quiero que sepas: de todos los regalos que podría pedir esta Navidad, no hay ninguno que pueda compararse contigo.
+</p>
+
+<p>
+    A veces pienso en lo curioso que es cómo llegan las personas a nuestra vida. Sin saber exactamente cuándo ni cómo, alguien puede convertirse en una parte tan importante de nuestros días. Y eso fue lo que pasó contigo. Llegaste a mi vida y, poco a poco, te convertiste en alguien a quien quiero cuidar, hacer feliz y seguir conociendo cada día más.
+</p>
+
+<p>
+    No sé si alguna vez te he dicho lo mucho que significas para mí, pero quiero que hoy lo tengas muy presente. Te amo por quien eres, por tu manera de ser, por tus sonrisas, por esos pequeños detalles que quizá tú no notas, pero que yo adoro. Amo poder compartir mi tiempo contigo, escucharte, reír contigo y tener la oportunidad de llamarte mi amor.
+</p>
+
+<p>
+    Quizá no pueda envolverte un regalo tan grande como todo lo que siento por ti, ni poner debajo del árbol algo que represente cuánto te amo. Pero si pudiera pedir un deseo esta Navidad, sería seguir compartiendo muchas más contigo.
+</p>
+
+<p>
+    Quiero que sepas que no necesito una Navidad perfecta, ni grandes regalos, ni cosas extraordinarias para sentirme afortunado. Porque tengo algo que para mí vale muchísimo: tenerte en mi vida.
+</p>
+
+<p>
+    Y si alguien me preguntara cuál fue mi regalo favorito de esta Navidad, no tendría que pensarlo dos veces. <strong>Fuiste tú. Tú eres y seguirás siendo uno de los regalos más bonitos que la vida me ha dado.</strong>
+</p>
+
+<p>
+    Gracias por estos momentos, por tu cariño, por tu compañía y por permitirme formar parte de tu historia. Espero que esta sea una de muchas Navidades que podamos compartir, que nos queden muchísimas fotografías por tomar, lugares por conocer, abrazos por darnos y recuerdos por construir.
+</p>
+
+<p>
+    No sé qué nos tenga preparado el futuro, pero sí sé que hoy estoy muy feliz de tenerte a mi lado y que quiero seguir eligiéndote.
+</p>
+
+<p>
+    Te amo muchísimo, mi niña. Nunca olvides lo especial que eres para mí.
+</p>
+
+<p>
+    <strong>Feliz Navidad, mi amor. Gracias por ser mi regalo más bonito.</strong> ❤️
+</p>
+
+<p>
+    Con todo mi amor y siempre tuyo,
+</p>
+
+<p>
+    <strong>Victor G. ❤️</strong>
+</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Carta y canción del 1 de enero -->
+<div id="ventana-carta-enero">
+
+    <div class="contenido-carta-enero">
+
+        <button id="cerrar-carta-enero">×</button>
+
+        <!-- Sobre -->
+        <div class="sobre-enero" id="sobre-enero">
+            <div class="tapa-sobre-enero"></div>
+            <div class="cuerpo-sobre-enero"></div>
+            <div class="corazon-sobre-enero">❤️</div>
+        </div>
+
+        <p class="instruccion-enero">
+            Un nuevo año comienza, y tengo algo que quiero compartir contigo. ❤️
+        </p>
+
+        <!-- Carta de Año Nuevo -->
+        <div id="carta-enero" class="carta-enero">
+
+            <h2>Mi mejor capítulo de este año, y todos los que vienen... ❤️✨</h2>
+
+            <p>Mi amor:</p>
+
+            <p>¡Feliz Año Nuevo, mi amor! ❤️</p>
+
+            <p>
+                No quería dejar que terminara este año sin dedicarte unas palabras,
+                porque si hay algo que tengo muy claro es que tú fuiste lo mejor
+                que me pudo pasar en este 2026.
+            </p>
+
+            <p>
+                Si me pusiera a recordar todo lo que viví durante este año,
+                seguramente encontraría muchísimos momentos, experiencias y recuerdos,
+                pero hay algo que estuvo presente en mis pensamientos durante
+                prácticamente todo el año: tú.
+            </p>
+
+            <p>
+                Desde aquel momento en el que bailamos ese 14 de febrero y comenzaste
+                a gustarme mucho más, cuando me emocioné con aquel mensaje tuyo ese
+                19 de febrero, cuando buscaba cualquier oportunidad para hablar contigo,
+                cuando imaginaba cómo sería estar a tu lado y cuando poco a poco fui
+                descubriendo lo especial que eras para mí.
+            </p>
+
+            <p>
+                Después llegó ese momento tan bonito en el que dejamos de ser solamente
+                dos personas que se gustaban para convertirnos en novios. Y desde entonces,
+                mi felicidad también comenzó a tener mucho que ver contigo.
+            </p>
+
+            <p>
+                Es curioso cómo una persona puede llegar a ocupar tantos pensamientos,
+                cómo puedes estar haciendo cualquier cosa y de repente recordar su sonrisa,
+                su voz, alguna conversación o simplemente imaginar qué estará haciendo
+                en ese momento.
+            </p>
+
+            <p>
+                Y así fue mi 2026. De una u otra manera, siempre terminaba pensando en ti.
+            </p>
+
+            <p>
+                Pero ahora comienza un nuevo año, el 2027, y ¿sabes algo? No creo que
+                eso vaya a cambiar. Al contrario, espero que este año esté lleno de
+                muchísimas más razones para pensarte, quererte y enamorarme todavía
+                más de ti.
+            </p>
+
+            <p>
+                Me emociona imaginar todo lo que nos falta por vivir: nuevas experiencias,
+                nuevas aventuras, lugares que todavía no conocemos, fotografías que aún
+                no tomamos, abrazos que todavía nos debemos y muchísimos recuerdos que
+                apenas están esperando a convertirse en parte de nuestra historia.
+            </p>
+
+            <p>
+                Y quiero hacerte una promesa: este nuevo año voy a seguir esforzándome
+                por amarte, cuidarte, hacerte feliz y enamorarte como si fuera el primer día.
+                No quiero que el paso del tiempo haga que dejemos de sorprendernos,
+                de conquistarnos y de demostrar lo mucho que nos queremos.
+            </p>
+
+            <p>
+                Quiero seguir teniendo detalles contigo, seguir encontrando maneras
+                de sacarte una sonrisa y recordarte, incluso en los días más ordinarios,
+                lo extraordinaria que eres para mí.
+            </p>
+
+            <p>
+                No sé exactamente qué nos espera en este 2027, pero sí sé que quiero
+                vivirlo contigo. Quiero que sigamos escribiendo nuestra historia,
+                que sigamos creciendo juntos y que, cuando llegue el próximo diciembre,
+                podamos mirar atrás y sonreír por todo lo que conseguimos vivir.
+            </p>
+
+            <p>
+                Y es que, si algo he aprendido contigo, es que hay conexiones que
+                simplemente no se pueden explicar. A veces no hace falta entender
+                cómo suceden las cosas, solamente dejarse llevar por esa magia de
+                encontrar a alguien con quien todo se siente tan bonito, tan especial
+                y tan nuestro.
+            </p>
+
+            <p>
+                Deseo de todo corazón que este año sea nuestro, que esté lleno de amor,
+                felicidad, sueños cumplidos y momentos que nos hagan sentir todavía
+                más afortunados de habernos encontrado.
+            </p>
+
+            <p>
+                Gracias por haber sido mi persona favorita de este año y por darme
+                tantas razones para sonreír.
+            </p>
+
+            <p>
+                <strong>
+                    Si en 2026 fuiste mi pensamiento favorito, en 2027 quiero seguir
+                    encontrando en ti mi motivo favorito para sonreír.
+                </strong>
+            </p>
+
+            <p>Te amo muchísimo, mi niña.</p>
+
+            <p>
+                ¡Feliz 2027, mi amor! Que sea otro capítulo precioso de nuestra historia. ❤️
+            </p>
+
+            <p>
+                Con todo mi amor y siempre tuyo,
+            </p>
+
+            <p><strong>Victor G. ❤️</strong></p>
+
+        </div>
+
+        <!-- Música de Año Nuevo -->
+        <audio id="musica-enero" loop preload="auto">
+            <source src="musica/cancion-enero.mp3" type="audio/mpeg">
+        </audio>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
